@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Se ve bien en celular (casi todo el tráfico de anuncios es móvil) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordena tu taller de celulares · Prueba gratis 30 días</title>
+  <meta name="description" content="Cada equipo con su orden, su estado y su garantía. Avisa al cliente por WhatsApp cuando su celular está listo. Buscamos 10 talleres en Colombia para probarlo gratis.">
+
+  <!-- ===== GoatCounter (misma cuenta renderedco) =====
+       Visitas: aparecen como /talleres/
+       Evento: "talleres-dm" = tocó un botón para escribir por Instagram -->
+  <script data-goatcounter="https://renderedco.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+
+  <style>
+    :root {
+      --fondo: #f4f6f8;
+      --texto: #14202e;
+      --suave: #5b6876;
+      --acento: #0f62fe;
+      --verde: #1faa59;
+      --tarjeta: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+           background: var(--fondo); color: var(--texto); line-height: 1.5; }
+    main { max-width: 560px; margin: 0 auto; padding: 20px 16px 56px; }
+    .etiqueta { display: inline-block; background: #e3ecff; color: var(--acento); font-weight: 700;
+                font-size: .85rem; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 12px; }
+    .sub { font-size: 1.1rem; color: var(--suave); margin: 0 0 22px; }
+    h2 { font-size: 1.25rem; margin: 32px 0 10px; }
+
+    /* Botón de WhatsApp */
+    .wa { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+          border-radius: 14px; padding: 17px; font-size: 1.1rem; font-weight: 700;
+          background: var(--verde); color: #fff; text-decoration: none; }
+    .wa:hover { filter: brightness(.95); }
+    .nota { text-align: center; color: var(--suave); font-size: .9rem; margin: 8px 0 0; }
+
+    /* ===== Maqueta de la app (pantalla de celular hecha en HTML) ===== */
+    .telefono { background: #10161f; border-radius: 32px; padding: 12px; margin: 26px auto 8px;
+                max-width: 340px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+    .pantalla { background: #fff; border-radius: 22px; overflow: hidden; }
+    .barra { background: var(--acento); color: #fff; padding: 14px 16px 12px; }
+    .barra b { font-size: 1.05rem; }
+    .barra small { display: block; opacity: .85; }
+    .filtros { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #eef0f3; font-size: .78rem; }
+    .filtros span { background: #f1f3f6; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+    .filtros .on { background: var(--texto); color: #fff; }
+    .orden { padding: 11px 14px; border-bottom: 1px solid #eef0f3; font-size: .88rem; }
+    .orden .fila { display: flex; justify-content: space-between; align-items: center; }
+    .orden .num { color: var(--suave); font-size: .78rem; }
+    .estado { font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 3px 8px; }
+    .e-listo { background: #dcf5e6; color: #137a3f; }
+    .e-repuesto { background: #fff1d6; color: #9a5b00; }
+    .e-rep { background: #e3ecff; color: #0f4fd1; }
+    .e-gar { background: #f3e3ff; color: #7a2db3; }
+    .avisar { margin-top: 7px; display: inline-block; background: var(--verde); color: #fff;
+              font-size: .75rem; font-weight: 700; border-radius: 8px; padding: 5px 9px; }
+    .pie-maqueta { text-align: center; color: var(--suave); font-size: .8rem; margin: 0 0 6px; }
+
+    .lista { list-style: none; padding: 0; margin: 0; }
+    .lista li { background: var(--tarjeta); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+                box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .dolor li::before { content: "✗ "; color: #d23b3b; font-weight: 700; }
+    .solucion li::before { content: "✓ "; color: var(--verde); font-weight: 700; }
+
+    .oferta { background: var(--tarjeta); border: 2px solid var(--acento); border-radius: 16px;
+              padding: 18px; margin: 32px 0 16px; }
+    .oferta h2 { margin-top: 0; }
+    .oferta ul { padding-left: 20px; margin: 0 0 16px; }
+    .aviso { color: var(--suave); font-size: .85rem; margin-top: 28px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="etiqueta">Buscamos 10 talleres en Colombia</span>
+    <h1>¿Todavía anotas los equipos en un cuaderno?</h1>
+    <p class="sub">Cada celular con su orden, su estado y su garantía. Y cuando está listo, le avisas al cliente por WhatsApp con un toque.</p>
+
+    <a class="wa" href="#" data-dm>💬 Quiero probarlo gratis 30 días</a>
+    <p class="nota">Abre un mensaje directo en Instagram. Sin compromiso.</p>
+
+    <!-- Maqueta: así se vería la app (todavía en construcción) -->
+    <div class="telefono" aria-label="Ejemplo de la pantalla de órdenes">
+      <div class="pantalla">
+        <div class="barra"><b>Equipos en el taller</b><small>12 activos · 3 listos para retirar</small></div>
+        <div class="filtros"><span class="on">Todos</span><span>Listos</span><span>Repuesto</span><span>Garantía</span></div>
+
+        <div class="orden">
+          <div class="fila"><b>iPhone 13 · Laura G.</b><span class="estado e-listo">Listo</span></div>
+          <div class="num">Orden #0142 · Cambio de pantalla · $380.000</div>
+          <span class="avisar">Avisar por WhatsApp</span>
+        </div>
+        <div class="orden">
+          <div class="fila"><b>Galaxy A54 · Andrés M.</b><span class="estado e-repuesto">Espera repuesto</span></div>
+          <div class="num">Orden #0141 · Pin de carga · pedido el 9/12</div>
+        </div>
+        <div class="orden">
+          <div class="fila"><b>Redmi Note 12 · Camila R.</b><span class="estado e-rep">En reparación</span></div>
+          <div class="num">Orden #0140 · No enciende · diagnóstico</div>
+        </div>
+        <div class="orden">
+          <div class="fila"><b>Moto G84 · Julián P.</b><span class="estado e-gar">Garantía</span></div>
+          <div class="num">Orden #0118 · Batería · garantía hasta el 20/01</div>
+        </div>
+      </div>
+    </div>
+    <p class="pie-maqueta">Ejemplo de cómo se ve. Está en construcción con los talleres piloto.</p>
+
+    <h2>¿Te pasa esto?</h2>
+    <ul class="lista dolor">
+      <li>El cliente escribe tres veces preguntando "¿ya está mi celular?"</li>
+      <li>Un equipo lleva semanas en el cajón y nadie sabe de quién es</li>
+      <li>Encargaste un repuesto y no recuerdas para qué orden era</li>
+      <li>Vuelve un cliente diciendo "esto está en garantía" y no tienes cómo verificarlo</li>
+    </ul>
+
+    <h2>Qué hace</h2>
+    <ul class="lista solucion">
+      <li>Cada equipo entra con orden numerada, falla, precio y datos del cliente</li>
+      <li>Ves en una pantalla qué está listo, en reparación o esperando repuesto</li>
+      <li>Avisas por WhatsApp que el equipo está listo, con el mensaje ya escrito</li>
+      <li>La garantía queda guardada con fecha: la buscas por nombre o teléfono</li>
+    </ul>
+
+    <section class="oferta">
+      <h2>Acceso fundador</h2>
+      <ul>
+        <li>30 días gratis, sin tarjeta</li>
+        <li>Precio de fundador que se mantiene para siempre</li>
+        <li>Tus ideas se convierten en funciones: lo armamos contigo</li>
+      </ul>
+      <a class="wa" href="#" data-dm>💬 Quiero ser taller fundador</a>
+      <p class="nota">Solo 10 lugares en Colombia. Escríbenos "taller" por Instagram.</p>
+    </section>
+
+    <p class="aviso">Rendered Co · Hecho por Tomás, estudiante de Ingeniería en Sistemas.</p>
+  </main>
+
+  <script>
+    // Los botones abren un mensaje directo (DM) a @rend.eredco en Instagram.
+    // Así no hace falta mostrar un número de teléfono.
+    const LINK_DM = "https://ig.me/m/rend.eredco";
+
+    // Pone el link en los dos botones y cuenta cada toque en GoatCounter.
+    document.querySelectorAll("[data-dm]").forEach(function (boton) {
+      boton.href = LINK_DM;
+      boton.target = "_blank";
+      boton.rel = "noopener";
+      boton.addEventListener("click", function () {
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({ path: "talleres-dm", title: "Tocó escribir por Instagram", event: true });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
