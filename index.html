@@ -71,6 +71,11 @@
               padding: 18px; margin: 32px 0 16px; }
     .oferta h2 { margin-top: 0; }
     .oferta ul { padding-left: 20px; margin: 0 0 16px; }
+    .faq li b { display: inline-block; margin-bottom: 2px; }
+    .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--texto);
+             color: #fff; padding: 12px 16px; border-radius: 12px; font-size: .95rem; max-width: 92%;
+             text-align: center; display: none; }
+    .toast.visible { display: block; }
     .aviso { color: var(--suave); font-size: .85rem; margin-top: 28px; text-align: center; }
   </style>
 </head>
@@ -81,7 +86,7 @@
     <p class="sub">Cada celular con su orden, su estado y su garantía. Y cuando está listo, le avisas al cliente por WhatsApp con un toque.</p>
 
     <a class="wa" href="#" data-dm>💬 Quiero probarlo gratis 30 días</a>
-    <p class="nota">Abre un mensaje directo en Instagram. Sin compromiso.</p>
+    <p class="nota">Se abre Instagram y copiamos el mensaje por ti: solo pégalo y envíalo.</p>
 
     <!-- Maqueta: así se vería la app (todavía en construcción) -->
     <div class="telefono" aria-label="Ejemplo de la pantalla de órdenes">
@@ -123,7 +128,8 @@
       <li>Cada equipo entra con orden numerada, falla, precio y datos del cliente</li>
       <li>Ves en una pantalla qué está listo, en reparación o esperando repuesto</li>
       <li>Avisas por WhatsApp que el equipo está listo, con el mensaje ya escrito</li>
-      <li>La garantía queda guardada con fecha: la buscas por nombre o teléfono</li>
+      <li>La garantía queda guardada con fecha: la buscas por nombre, teléfono o IMEI</li>
+      <li>Historial por equipo: sabes si ese celular ya vino antes y por qué</li>
     </ul>
 
     <section class="oferta">
@@ -134,16 +140,29 @@
         <li>Tus ideas se convierten en funciones: lo armamos contigo</li>
       </ul>
       <a class="wa" href="#" data-dm>💬 Quiero ser taller fundador</a>
-      <p class="nota">Solo 10 lugares en Colombia. Escríbenos "taller" por Instagram.</p>
+      <p class="nota">Solo 10 lugares en Colombia.</p>
     </section>
+
+    <h2>Preguntas rápidas</h2>
+    <ul class="lista faq">
+      <li><b>¿Funciona en el celular?</b><br>Sí, en el celular y en la computadora del mostrador. No hay que instalar nada.</li>
+      <li><b>¿Es difícil cargar un equipo?</b><br>No: nombre, teléfono, modelo y falla. Menos de un minuto, como anotarlo en el cuaderno.</li>
+      <li><b>¿Cuánto cuesta?</b><br>Los talleres fundadores lo usan gratis 30 días y después pagan un precio de fundador que no sube nunca.</li>
+      <li><b>¿Ya está lista?</b><br>Se está terminando con los talleres piloto. Si te anotas, entras primero y nos dices qué necesitas.</li>
+    </ul>
 
     <p class="aviso">Rendered Co · Hecho por Tomás, estudiante de Ingeniería en Sistemas.</p>
   </main>
+
+  <div class="toast" id="toast">Mensaje copiado. Pégalo en el chat de Instagram y envíalo.</div>
 
   <script>
     // Los botones abren un mensaje directo (DM) a @rend.eredco en Instagram.
     // Así no hace falta mostrar un número de teléfono.
     const LINK_DM = "https://ig.me/m/rend.eredco";
+    // Instagram no deja precargar el texto, así que lo copiamos al portapapeles.
+    // El texto también nos dice que la persona vino desde la landing.
+    const MENSAJE = "Hola, vi la página del sistema para talleres y quiero ser taller fundador.";
 
     // Pone el link en los dos botones y cuenta cada toque en GoatCounter.
     document.querySelectorAll("[data-dm]").forEach(function (boton) {
@@ -151,6 +170,13 @@
       boton.target = "_blank";
       boton.rel = "noopener";
       boton.addEventListener("click", function () {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(MENSAJE).then(function () {
+            var t = document.getElementById("toast");
+            t.classList.add("visible");
+            setTimeout(function () { t.classList.remove("visible"); }, 5000);
+          }).catch(function () {});
+        }
         if (window.goatcounter && window.goatcounter.count) {
           window.goatcounter.count({ path: "talleres-dm", title: "Tocó escribir por Instagram", event: true });
         }
